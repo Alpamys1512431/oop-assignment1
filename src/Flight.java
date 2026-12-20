@@ -14,10 +14,10 @@ public class Flight {
     //main constructor
     public Flight(String origin, String destination, double price, int passengers) {
         this.id = nextId++;
-        this.origin = origin;
-        this.destination = destination;
-        this.price = price;
-        this.passengers = passengers;
+        setOrigin(origin);
+        setDestination(destination);
+        setPrice(price);
+        setPassengers(passengers);
         this.cancelled = false;
     }
 
@@ -44,5 +44,31 @@ public class Flight {
     }
     public boolean isCancelled() {
         return cancelled;
+    }
+
+    //setters
+    public void setOrigin(String origin) {
+        if (origin == null || origin.isBlank()) {
+            throw new IllegalArgumentException("Origin must not be empty");
+        }
+        this.origin = origin;
+    }
+    public void setDestination(String destination) {
+        if (destination == null || destination.isBlank()) {
+            throw new IllegalArgumentException("Destination must not be empty");
+        }
+        this.destination = destination;
+    }
+    public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price must not be negative");
+        }
+        this.price = price;
+    }
+    public void setPassengers(int passengers) {
+        if (passengers < 0 || passengers > MAX_PASSENGERS) {
+            throw new IllegalArgumentException("Passengers must be greater than 0 and less than " + MAX_PASSENGERS);
+        }
+        this.passengers = passengers;
     }
 }
