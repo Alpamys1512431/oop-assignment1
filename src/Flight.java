@@ -72,6 +72,25 @@ public class Flight {
         this.passengers = passengers;
     }
 
+    //behaviours
+    public boolean bookSeats(int count){
+        if (count <= 0){
+            throw new IllegalArgumentException("Number of seats must be greater than 0");
+        }
+        if(cancelled || passengers + count > MAX_PASSENGERS){
+            return false;
+        }
+        passengers += count;
+        return true;
+    }
+
+    public void applyDiscount(double percent){
+        if (percent < 0 || percent > 100) {
+            throw new IllegalArgumentException("Percent must be between 0 and 100");
+        }
+        price = price * (1 - percent / 100);
+    }
+
     //toString
     @Override
     public String toString() {
