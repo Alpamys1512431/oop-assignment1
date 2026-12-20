@@ -71,4 +71,13 @@ public class Flight {
         }
         this.passengers = passengers;
     }
+
+    //toString
+    @Override
+    public String toString() {
+        return "Flight No." + id + ", origin: " + origin + ", destination: "
+                + destination + ", price: " + String.format("%.2f", price)
+                + "KZT" + ", passengers: " + passengers + "/" + MAX_PASSENGERS
+                + (cancelled ? ", cancelled" : "");
+    }
 }
