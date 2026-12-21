@@ -27,6 +27,7 @@ public class Airport {
         return count == flights.length;
     }
 
+    //methods
     public boolean add(Flight flight) {
         if (flight == null) {
             throw new IllegalArgumentException("Flight must not be null");
@@ -54,6 +55,15 @@ public class Airport {
         return false;
     }
 
+    public Flight find(int id){
+        for(int i = 0; i < count; i++){
+            if(flights[i].getId() == id){
+                return flights[i];
+            }
+        }
+        return null;
+    }
+
     public Flight[] searchByDestination(String destination){
         if(destination == null || destination.isBlank()){
             return new Flight[0];
@@ -75,5 +85,42 @@ public class Airport {
             }
         }
         return result;
+    }
+    //statistics and filters:
+    public Flight[] getAvailableFlights(){
+        int matches = 0;
+        for(int i = 0; i < count; i++){
+            if (flights[i].isAvailable()) {
+                matches++;
+            }
+        }
+        Flight[] result = new Flight[matches];
+        int index = 0;
+        for(int i = 0; i < count; i++){
+            if(flights[i].isAvailable()) {
+                result[index] = flights[i];
+                index++;
+            }
+        }
+        return result;
+    }
+
+    public double averagePrice(){
+        if(isEmpty()){
+            return 0;
+        }
+        double sum = 0;
+        for(int i = 0; i < count; i++){
+            sum += flights[i].getPrice();
+        }
+        return sum / count;
+    }
+
+    public int totalPassengers(){
+        int total = 0;
+        for(int i = 0; i < count; i++){
+            total += flights[i].getPassengers();
+        }
+        return total;
     }
 }
