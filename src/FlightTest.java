@@ -15,6 +15,12 @@ public class FlightTest {
         d.applyDiscount(50);
         check("normal: applying 50% discount succeeds and reduces the price",
                 d.getPrice() == 60000);
+        Airport airport = new Airport("Japan travels", 3);
+        Flight e =  new Flight("Almaty", "Osaka", 120000, 140);
+        Flight f = new Flight("Astana", "Tokyo", 140000, 175);
+        airport.add(e);
+        airport.add(f);
+        check("normal: add 2 flights", airport.size() == 2);
     }
 
     static void check(String name, boolean ok){
