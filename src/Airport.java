@@ -1,3 +1,4 @@
+//container class
 public class Airport {
     private final String name;
     private final Flight[] flights;
@@ -36,5 +37,43 @@ public class Airport {
         flights[count] = flight;
         count++;
         return true;
+    }
+
+    public boolean remove(int id){
+        for(int i = 0; i < count; i++){
+            if(flights[i].getId() == id){
+                //shifting everything to the left
+                for(int j = i; j < count - 1; j++){
+                    flights[j] = flights[j + 1];
+                }
+                flights[count - 1] = null; //clear the last cell
+                count--;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public Flight[] searchByDestination(String destination){
+        if(destination == null || destination.isBlank()){
+            return new Flight[0];
+        }
+        //size
+        int matches = 0;
+        for(int i = 0; i < count; i++){
+            if(flights[i].getDestination().equals(destination)){
+                matches++;
+            }
+        }
+        //fill
+        Flight[] result = new Flight[matches];
+        int index = 0;
+        for(int i = 0; i < count; i++){
+            if(flights[i].getDestination().equals(destination)){
+                result[index] = flights[i];
+                index++;
+            }
+        }
+        return result;
     }
 }

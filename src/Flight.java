@@ -1,3 +1,4 @@
+//main entity class
 public class Flight {
     private static int nextId = 1;
 
