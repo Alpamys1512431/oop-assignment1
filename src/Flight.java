@@ -91,6 +91,10 @@ public class Flight {
         price = price * (1 - percent / 100);
     }
 
+    public void cancel() {
+        cancelled = true;
+    }
+
     //toString
     @Override
     public String toString() {

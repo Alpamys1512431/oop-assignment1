@@ -11,6 +11,10 @@ public class FlightTest {
         Flight c =  new Flight("Astana", "Dubai", 80000, 50);
         check("normal: booking 10 seats succeeds and adds passengers",
                 c.bookSeats(10) && c.getPassengers() == 60);
+        Flight d =  new Flight("Astana", "Paris", 120000, 120);
+        d.applyDiscount(50);
+        check("normal: applying 50% discount succeeds and reduces the price",
+                d.getPrice() == 60000);
     }
 
     static void check(String name, boolean ok){
