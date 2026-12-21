@@ -91,6 +91,17 @@ public class Flight {
         price = price * (1 - percent / 100);
     }
 
+    public int freeSeats(){
+        if (cancelled) {
+            return 0;
+        }
+        return MAX_PASSENGERS - passengers;
+    }
+
+    public boolean isAvailable(){
+        return !cancelled && passengers < MAX_PASSENGERS;
+    }
+
     public void cancel() {
         cancelled = true;
     }
