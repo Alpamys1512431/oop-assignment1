@@ -9,7 +9,7 @@ public class Flight {
     private boolean cancelled;
     private double price;
     private int passengers;
-    private final int MAX_PASSENGERS = 200;
+    public static final int MAX_PASSENGERS = 200;
 
     //constructors:
     //main constructor

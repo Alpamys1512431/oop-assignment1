@@ -22,6 +22,29 @@ public class FlightTest {
         airport.add(e);
         airport.add(f);
         check("normal: add 2 flights", airport.size() == 2);
+        check("normal: search by destination",
+                airport.searchByDestination("Osaka").length == 1);
+        check("normal: average price of 120 000 and 140 000 is 130 000",
+                airport.averagePrice() == 130000);
+        check("normal: remove by ID",
+                airport.remove(f.getId()) && airport.size() == 1);
+
+        //boundary cases:
+        System.out.println();
+        Flight g = new Flight("A", "B", 0);
+        check("boundary: price is zero", g.getPrice() == 0);
+        Flight h = new Flight("A", "B", 100, Flight.MAX_PASSENGERS);
+        check("boundary: max amount of  passengers", h.getPassengers() == Flight.MAX_PASSENGERS);
+        Flight i = new Flight("A", "B", 100, Flight.MAX_PASSENGERS);
+        check("boundary: full flight cannot be booked and is not available",
+                !i.bookSeats(1) && !i.isAvailable());
+        Airport airport2 = new Airport("Empty", 2);
+        check("boundary: empty airport has average price 0 and no cheapest flight",
+                airport2.averagePrice() == 0 && airport2.cheapestFlight() == null);
+        Airport airport3 = new Airport("Small", 1);
+        boolean first = airport3.add(new Flight("A", "B", 100));
+        boolean second = airport3.add(new Flight("A", "B", 100));
+        check("boundary: full airport rejects more flights", first && !second && airport3.isFull());
     }
 
     static void check(String name, boolean ok){

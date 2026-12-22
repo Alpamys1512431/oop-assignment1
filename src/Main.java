@@ -1,3 +1,5 @@
+//demonstration of Flight and Airport:
+
 import java.util.Arrays;
 
 public class Main {
@@ -22,10 +24,10 @@ public class Main {
         System.out.println(airport1.totalPassengers());
         System.out.println(Arrays.toString(airport1.getAvailableFlights()));
         airport1.printAll();
-//        System.out.println(f1);
-//        System.out.println(f2);
-//        System.out.println(f3);
-//        System.out.println("Free seats of f4: " +   f4.freeSeats());
-//        System.out.println("Is f5 available: " + f5.isAvailable());
+        System.out.println(f1);
+        System.out.println(f2);
+        System.out.println(f3);
+        System.out.println("Free seats of f4: " +   f4.freeSeats());
+        System.out.println("Is f5 available: " + f5.isAvailable());
     }
 }
