@@ -123,4 +123,27 @@ public class Airport {
         }
         return total;
     }
+
+    public Flight cheapestFlight(){
+        if(isEmpty()) {
+            return null;
+        }
+        Flight cheapest;
+        cheapest = flights[0];
+        for(int i = 0; i < count; i++){
+            if(flights[i].getPrice() < cheapest.getPrice()){
+                cheapest = flights[i];
+            }
+        }
+        return cheapest;
+    }
+    public void printAll(){
+        if(isEmpty()){
+            System.out.println("No flights");
+            return;
+        }
+        for(int i = 0; i < count; i++){
+            System.out.println(flights[i]);
+        }
+    }
 }
