@@ -71,7 +71,7 @@ public class Airport {
         //size
         int matches = 0;
         for(int i = 0; i < count; i++){
-            if(flights[i].getDestination().equals(destination)){
+            if(flights[i].getDestination().equalsIgnoreCase(destination)){
                 matches++;
             }
         }
@@ -79,7 +79,7 @@ public class Airport {
         Flight[] result = new Flight[matches];
         int index = 0;
         for(int i = 0; i < count; i++){
-            if(flights[i].getDestination().equals(destination)){
+            if(flights[i].getDestination().equalsIgnoreCase(destination)){
                 result[index] = flights[i];
                 index++;
             }
