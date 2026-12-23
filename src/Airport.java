@@ -32,7 +32,7 @@ public class Airport {
         if (flight == null) {
             throw new IllegalArgumentException("Flight must not be null");
         }
-        if (isFull()) {
+        if (isFull() || find(flight.getId()) != null) {
             return false;
         }
         flights[count] = flight;
@@ -68,7 +68,7 @@ public class Airport {
         if(destination == null || destination.isBlank()){
             return new Flight[0];
         }
-        //size
+        //count matches
         int matches = 0;
         for(int i = 0; i < count; i++){
             if(flights[i].getDestination().equalsIgnoreCase(destination)){
@@ -86,6 +86,7 @@ public class Airport {
         }
         return result;
     }
+
     //statistics and filters:
     public Flight[] getAvailableFlights(){
         int matches = 0;
@@ -119,19 +120,21 @@ public class Airport {
     public int totalPassengers(){
         int total = 0;
         for(int i = 0; i < count; i++){
-            total += flights[i].getPassengers();
+            if(!flights[i].isCancelled()){
+                total += flights[i].getPassengers();
+            }
         }
         return total;
     }
 
     public Flight cheapestFlight(){
+        Flight cheapest = null;
         if(isEmpty()) {
             return null;
         }
-        Flight cheapest;
-        cheapest = flights[0];
         for(int i = 0; i < count; i++){
-            if(flights[i].getPrice() < cheapest.getPrice()){
+            if(!flights[i].isCancelled()
+                    && (cheapest == null || flights[i].getPrice() < cheapest.getPrice())){
                 cheapest = flights[i];
             }
         }
