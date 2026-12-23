@@ -2,6 +2,7 @@
 public class FlightTest {
     public static void main(String[] args) {
         //normal cases:
+        System.out.println();
         Flight a =  new Flight("Almaty", "Shymkent", 40000, 100);
         check("normal: constructor saves all fields",
                 a.getOrigin().equals("Almaty") &&
@@ -44,7 +45,41 @@ public class FlightTest {
         Airport airport3 = new Airport("Small", 1);
         boolean first = airport3.add(new Flight("A", "B", 100));
         boolean second = airport3.add(new Flight("A", "B", 100));
-        check("boundary: full airport rejects more flights", first && !second && airport3.isFull());
+        check("boundary: full airport rejects more flights",
+                first && !second && airport3.isFull());
+
+        //invalid cases:
+        System.out.println();
+        try{
+            new Flight("A", "B", -1);
+            check("invalid: negative price is rejected", false);
+        } catch (IllegalArgumentException ex){
+            check("invalid: negative price is rejected", true);
+        }
+        try{
+            new Flight(" ", "B", 100);
+            check("invalid: blank origin is rejected", false);
+        } catch (IllegalArgumentException ex){
+            check("invalid: blank origin is rejected", true);
+        }
+        try{
+            new Flight("A", "B", 100, Flight.MAX_PASSENGERS + 1);
+            check("invalid: too many passengers is rejected", false);
+        } catch(IllegalArgumentException ex){
+            check("invalid: too many passengers is rejected", true);
+        }
+        try{
+            new Flight("A", "B", 10000).applyDiscount(101);
+            check("invalid: discount over 100% is rejected", false);
+        } catch(IllegalArgumentException ex){
+            check("invalid: discount over 100% is rejected", true);
+        }
+        try{
+            new Airport("A", 0);
+            check("invalid: airport with 0 capacity is rejected", false);
+        } catch(IllegalArgumentException ex){
+            check("invalid: airport with 0 capacity is rejected", true);
+        }
     }
 
     static void check(String name, boolean ok){
