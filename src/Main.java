@@ -36,7 +36,7 @@ public class Main {
             System.out.println("  " + f);
         }
 
-        //flight behaviour methods:
+        //flight behaviour methods
         System.out.println();
         System.out.println("Flight behaviour:");
         System.out.println("f1 free seats: " + f1.freeSeats());
@@ -49,8 +49,13 @@ public class Main {
         f4.cancel();
         System.out.println("f4 after cancel: " + f4);
         System.out.println("Book 1 seat on cancelled f4: " + f4.bookSeats(1));
+        System.out.println("Is f4 cancelled? " + f4.isCancelled());
+        System.out.println("f1 route: " + f1.getOrigin() + " -> " + f1.getDestination());
+        System.out.println("f1 price " + f1.getPrice() + ", passengers: " + f1.getPassengers());
+        f1.setPrice(27000);
+        System.out.println("f1 new price: " + f1.getPrice());
 
-        //statistics and fields
+        //statistics and filters
         System.out.println();
         System.out.println("Statistics and filters:");
         System.out.println("Average price: " + String.format("%.2f", airport.averagePrice()));
@@ -67,6 +72,7 @@ public class Main {
         System.out.println("Remove:");
         System.out.println("Remove ID " + f2.getId() + ": " + airport.remove(f2.getId()));
         System.out.println("Remove ID 999: " + airport.remove(999));
+        System.out.println("Add f1 again (duplicate): " + airport.add(f1));
         System.out.println("Flights left: " + airport.size());
         airport.printAll();
 
