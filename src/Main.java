@@ -50,7 +50,7 @@ public class Main {
         System.out.println("Book 1 seat on cancelled f4: " + f4.bookSeats(1));
         System.out.println("Is f4 cancelled? " + f4.isCancelled());
         System.out.println("f1 route: " + f1.getOrigin() + " -> " + f1.getDestination());
-        System.out.println("f1 price " + f1.getPrice() + ", passengers: " + f1.getPassengers());
+        System.out.println("f1 price: " + f1.getPrice() + ", passengers: " + f1.getPassengers());
         f1.setPrice(27000);
         System.out.println("f1 new price: " + f1.getPrice());
 

@@ -42,7 +42,7 @@ public class FlightTest {
         check("boundary: price is zero",
                 new Flight("A", "B", 0).getPrice() == 0);
         Flight full = new Flight("A", "B", 100, Flight.MAX_PASSENGERS);
-        check("boundary: max amount of  passengers",
+        check("boundary: max amount of passengers",
                 full.getPassengers() == Flight.MAX_PASSENGERS);
         check("boundary: full flight cannot be booked and is not available",
                 !full.bookSeats(1) && !full.isAvailable());

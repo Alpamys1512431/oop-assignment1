@@ -134,9 +134,6 @@ public class Airport {
 
     public Flight cheapestFlight() {
         Flight cheapest = null;
-        if (isEmpty()) {
-            return null;
-        }
         for (int i = 0; i < count; i++) {
             if (!flights[i].isCancelled()
                     && (cheapest == null || flights[i].getPrice() < cheapest.getPrice())) {
