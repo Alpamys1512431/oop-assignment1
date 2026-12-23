@@ -31,18 +31,23 @@ public final class Flight {
     public int getId() {
         return id;
     }
+
     public String getOrigin() {
         return origin;
     }
+
     public String getDestination() {
         return destination;
     }
+
     public double getPrice() {
         return price;
     }
+
     public int getPassengers() {
         return passengers;
     }
+
     public boolean isCancelled() {
         return cancelled;
     }
@@ -54,18 +59,21 @@ public final class Flight {
         }
         this.origin = origin;
     }
+
     private void setDestination(String destination) {
         if (destination == null || destination.isBlank()) {
             throw new IllegalArgumentException("Destination must not be empty");
         }
         this.destination = destination;
     }
+
     public void setPrice(double price) {
         if (!Double.isFinite(price) || price < 0) {
             throw new IllegalArgumentException("Price must be a non-negative number");
         }
         this.price = price;
     }
+
     private void setPassengers(int passengers) {
         if (passengers < 0 || passengers > MAX_PASSENGERS) {
             throw new IllegalArgumentException("Passengers must be between 0 and " + MAX_PASSENGERS);
@@ -74,32 +82,32 @@ public final class Flight {
     }
 
     //behaviours
-    public boolean bookSeats(int count){
-        if (count <= 0){
+    public boolean bookSeats(int count) {
+        if (count <= 0) {
             throw new IllegalArgumentException("Number of seats must be greater than 0");
         }
-        if(cancelled || count > MAX_PASSENGERS - passengers){
+        if (cancelled || count > MAX_PASSENGERS - passengers) {
             return false;
         }
         passengers += count;
         return true;
     }
 
-    public void applyDiscount(double percent){
+    public void applyDiscount(double percent) {
         if (Double.isNaN(percent) || percent < 0 || percent > 100) {
             throw new IllegalArgumentException("Percent must be between 0 and 100");
         }
         price = price * (1 - percent / 100);
     }
 
-    public int freeSeats(){
+    public int freeSeats() {
         if (cancelled) {
             return 0;
         }
         return MAX_PASSENGERS - passengers;
     }
 
-    public boolean isAvailable(){
+    public boolean isAvailable() {
         return !cancelled && passengers < MAX_PASSENGERS;
     }
 

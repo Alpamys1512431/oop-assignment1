@@ -1,5 +1,4 @@
 //demonstration of Flight and Airport, no user input:
-
 public class Main {
 
     public static void main(String[] args) {
