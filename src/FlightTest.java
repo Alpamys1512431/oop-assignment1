@@ -29,6 +29,16 @@ public class FlightTest {
                 airport.averagePrice() == 130000);
         check("normal: remove by ID",
                 airport.remove(f.getId()) && airport.size() == 1);
+        Airport airport4 = new Airport("Dup", 3);
+        Flight x = new Flight("A", "B", 100, 50);
+        airport4.add(x);
+        check("normal: same flight is not added twice",
+                !airport4.add(x) && airport4.size() == 1);
+        x.cancel();
+        check("normal: cancelled flight is not counted",
+                airport4.totalPassengers() == 0 );
+        check("normal: remove unknown id returns false",
+                !airport4.remove(-1));
 
         //boundary cases:
         System.out.println();
@@ -47,6 +57,10 @@ public class FlightTest {
         boolean second = airport3.add(new Flight("A", "B", 100));
         check("boundary: full airport rejects more flights",
                 first && !second && airport3.isFull());
+        check("boundary: booking exactly the remaining seats succeeds",
+                new Flight("A", "B", 100, 190).bookSeats(10));
+        check("boundary: huge booking is rejected",
+                !new Flight("A", "B", 100, 100).bookSeats(Integer.MAX_VALUE));
 
         //invalid cases:
         System.out.println();
@@ -80,9 +94,15 @@ public class FlightTest {
         } catch(IllegalArgumentException ex){
             check("invalid: airport with 0 capacity is rejected", true);
         }
+        try{
+            new Flight("A", "B", 100).bookSeats(0);
+            check("invalid: booking 0 seats is rejected", false);
+        } catch(IllegalArgumentException ex){
+            check("invalid: booking 0 seats is rejected", true);
+        }
     }
 
     static void check(String name, boolean ok){
-        System.out.println((ok ? "SUCCESS: " : "FAILURE: ") + name);
+        System.out.println((ok ? "PASS: " : "FAIL: ") + name);
     }
 }
