@@ -1,5 +1,6 @@
 //main entity class
-public class Flight {
+public final class Flight {
+    public static final int MAX_PASSENGERS = 200;
     private static int nextId = 1;
 
     //private fields
@@ -9,17 +10,16 @@ public class Flight {
     private boolean cancelled;
     private double price;
     private int passengers;
-    public static final int MAX_PASSENGERS = 200;
 
     //constructors:
     //main constructor
     public Flight(String origin, String destination, double price, int passengers) {
-        this.id = nextId++;
         setOrigin(origin);
         setDestination(destination);
         setPrice(price);
         setPassengers(passengers);
         this.cancelled = false;
+        this.id = nextId++;
     }
 
     //second constructor
@@ -48,27 +48,27 @@ public class Flight {
     }
 
     //setters
-    public void setOrigin(String origin) {
+    private void setOrigin(String origin) {
         if (origin == null || origin.isBlank()) {
             throw new IllegalArgumentException("Origin must not be empty");
         }
         this.origin = origin;
     }
-    public void setDestination(String destination) {
+    private void setDestination(String destination) {
         if (destination == null || destination.isBlank()) {
             throw new IllegalArgumentException("Destination must not be empty");
         }
         this.destination = destination;
     }
     public void setPrice(double price) {
-        if (price < 0) {
-            throw new IllegalArgumentException("Price must not be negative");
+        if (!Double.isFinite(price) || price < 0) {
+            throw new IllegalArgumentException("Price must be a non-negative number");
         }
         this.price = price;
     }
-    public void setPassengers(int passengers) {
+    private void setPassengers(int passengers) {
         if (passengers < 0 || passengers > MAX_PASSENGERS) {
-            throw new IllegalArgumentException("Passengers must be greater than 0 and less than " + MAX_PASSENGERS);
+            throw new IllegalArgumentException("Passengers must be between 0 and " + MAX_PASSENGERS);
         }
         this.passengers = passengers;
     }
@@ -78,7 +78,7 @@ public class Flight {
         if (count <= 0){
             throw new IllegalArgumentException("Number of seats must be greater than 0");
         }
-        if(cancelled || passengers + count > MAX_PASSENGERS){
+        if(cancelled || count > MAX_PASSENGERS - passengers){
             return false;
         }
         passengers += count;
@@ -86,7 +86,7 @@ public class Flight {
     }
 
     public void applyDiscount(double percent){
-        if (percent < 0 || percent > 100) {
+        if (Double.isNaN(percent) || percent < 0 || percent > 100) {
             throw new IllegalArgumentException("Percent must be between 0 and 100");
         }
         price = price * (1 - percent / 100);
@@ -112,7 +112,7 @@ public class Flight {
     public String toString() {
         return "Flight No." + id + ", origin: " + origin + ", destination: "
                 + destination + ", price: " + String.format("%.2f", price)
-                + "KZT" + ", passengers: " + passengers + "/" + MAX_PASSENGERS
+                + " KZT" + ", passengers: " + passengers + "/" + MAX_PASSENGERS
                 + (cancelled ? ", cancelled" : "");
     }
 }
